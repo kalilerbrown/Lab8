@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathLab Pro | JavaScript Avanzado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fondo de partículas -->
+    <div class="particles" id="particles-container"></div>
+    
+    <!-- Efectos de neón en los bordes -->
+    <div class="neon-border top"></div>
+    <div class="neon-border right"></div>
+    <div class="neon-border bottom"></div>
+    <div class="neon-border left"></div>
+    
+    <div class="container">
+        <!-- Header con efecto neón -->
+        <header class="neon-header">
+            <div class="logo">
+                <i class="fas fa-atom"></i>
+                <h1>MathLab <span class="gradient-text">PRO</span></h1>
+            </div>
+            <p class="tagline">Laboratorio de JavaScript Avanzado</p>
+            <div class="decoration">
+                <div class="pulse-circle"></div>
+                <div class="pulse-circle delay-1"></div>
+                <div class="pulse-circle delay-2"></div>
+            </div>
+        </header>
+
+        <!-- Panel de control principal -->
+        <div class="control-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-sliders-h"></i> Panel de Operaciones</h2>
+                <button class="clear-all" onclick="clearAll()">
+                    <i class="fas fa-broom"></i> Limpiar Todo
+                </button>
+            </div>
+            
+            <div class="cards-grid">
+                <!-- Tarjeta 1: Suma -->
+                <div class="calc-card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3>Suma Triple</h3>
+                    <p>Suma de tres valores numéricos</p>
+                    
+                    <div class="input-group">
+                        <input type="number" id="num1" placeholder="Valor 1" class="neon-input">
+                        <input type="number" id="num2" placeholder="Valor 2" class="neon-input">
+                        <input type="number" id="num3" placeholder="Valor 3" class="neon-input">
+                    </div>
+                    
+                    <button class="neon-btn" onclick="calcularSuma()">
+                        <i class="fas fa-calculator"></i> Calcular Suma
+                    </button>
+                    
+                    <div class="result-container" id="resultadoSuma">
+                        <div class="result-placeholder">
+                            <i class="fas fa-arrow-down"></i> Resultado aparecerá aquí
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Cuadrado -->
+                <div class="calc-card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-superscript"></i>
+                    </div>
+                    <h3>Potencia Cuadrada</h3>
+                    <p>Calcula el cuadrado de un número</p>
+                    
+                    <div class="input-group">
+                        <input type="number" id="numeroCuadrado" placeholder="Ingresa un número" class="neon-input">
+                    </div>
+                    
+                    <button class="neon-btn" onclick="calcularCuadrado()">
+                        <i class="fas fa-bolt"></i> Elevar al Cuadrado
+                    </button>
+                    
+                    <div class="result-container" id="resultadoCuadrado">
+                        <div class="result-placeholder">
+                            <i class="fas fa-arrow-down"></i> Resultado aparecerá aquí
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Promedio -->
+                <div class="calc-card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Promedio Académico</h3>
+                    <p>Calcula el promedio de calificaciones</p>
+                    
+                    <div class="input-group">
+                        <input type="text" id="nombreEstudiante" placeholder="Nombre del estudiante" class="neon-input">
+                        <input type="number" id="nota1" placeholder="Calificación 1" min="0" max="20" step="0.01" class="neon-input">
+                        <input type="number" id="nota2" placeholder="Calificación 2" min="0" max="20" step="0.01" class="neon-input">
+                        <input type="number" id="nota3" placeholder="Calificación 3" min="0" max="20" step="0.01" class="neon-input">
+                    </div>
+                    
+                    <button class="neon-btn" onclick="calcularPromedio()">
+                        <i class="fas fa-user-graduate"></i> Calcular Promedio
+                    </button>
+                    
+                    <div class="result-container" id="resultadoPromedio">
+                        <div class="result-placeholder">
+                            <i class="fas fa-arrow-down"></i> Resultado aparecerá aquí
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Conversión -->
+                <div class="calc-card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Conversor Métrico</h3>
+                    <p>Convierte metros a centímetros y kilómetros</p>
+                    
+                    <div class="input-group">
+                        <input type="number" id="metros" placeholder="Metros a convertir" class="neon-input">
+                    </div>
+                    
+                    <button class="neon-btn" onclick="convertirUnidades()">
+                        <i class="fas fa-exchange-alt"></i> Convertir Unidades
+                    </button>
+                    
+                    <div class="result-container" id="resultadoConversion">
+                        <div class="result-placeholder">
+                            <i class="fas fa-arrow-down"></i> Resultado aparecerá aquí
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5: Comparación -->
+                <div class="calc-card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Comparador Avanzado</h3>
+                    <p>Compara dos valores y encuentra diferencias</p>
+                    
+                    <div class="input-group">
+                        <input type="number" id="valor1" placeholder="Primer valor" class="neon-input">
+                        <input type="number" id="valor2" placeholder="Segundo valor" class="neon-input">
+                    </div>
+                    
+                    <button class="neon-btn" onclick="compararValores()">
+                        <i class="fas fa-search"></i> Comparar Valores
+                    </button>
+                    
+                    <div class="result-container" id="resultadoComparacion">
+                        <div class="result-placeholder">
+                            <i class="fas fa-arrow-down"></i> Resultado aparecerá aquí
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="neon-footer">
+            <div class="footer-content">
+                <div class="tech-stack">
+                    <span class="tech-item">HTML5</span>
+                    <span class="tech-item">CSS3</span>
+                    <span class="tech-item">JavaScript ES6+</span>
+                    <span class="tech-item">Neon Design</span>
+                </div>
+                <p>&copy; 2025 MathLab PRO - Desarrollo de Software V</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
